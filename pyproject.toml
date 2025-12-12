@@ -1,0 +1,62 @@
+[tool.poetry]
+name = "taskmanager"
+version = "0.1.0"
+description = ""
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [{ include = "app", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+Django = ">=5.1,<6.0"
+djangorestframework = ">=3.16.1,<4.0.0"
+elasticsearch = ">=9.2.0,<10.0.0"
+psycopg = {version = ">=3.3.2,<4.0.0", extras = ["binary"]}  # Исправлено
+celery = ">=5.6.0,<6.0.0"
+redis = ">=7.1.0,<8.0.0"
+python-dotenv = ">=1.2.1,<2.0.0"
+django-stubs = ">=5.2.8,<6.0.0"
+django-stubs-ext = ">=5.2.8,<6.0.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = ">=0.14.8,<0.15.0"
+mypy = ">=1.19.0,<2.0.0"
+pytest = ">=9.0.2,<10.0.0"
+pytest-django = ">=4.11.1,<5.0.0"
+pre-commit = ">=4.5.0,<5.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "C4"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unreachable = true
+strict_equality = true
+show_error_codes = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+check_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "app.settings"

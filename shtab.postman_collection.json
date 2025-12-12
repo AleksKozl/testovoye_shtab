@@ -1,0 +1,534 @@
+{
+	"info": {
+		"_postman_id": "e9e51980-f886-4979-b203-810abb369328",
+		"name": "shtab",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37741804"
+	},
+	"item": [
+		{
+			"name": "New Folder",
+			"item": [
+				{
+					"name": "ПОЛУЧЕНИЕ ТОКЕНА ВЛАДЕЛЬЦА",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"owner1\",\r\n    \"password\": \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/auth/token/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"auth",
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ПОЛУЧЕНИЕ ТОКЕНА исполнителя",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"executor1\",\r\n    \"password\": \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/auth/token/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"auth",
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Создание задачи",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Задача на завтра\",\r\n    \"description\": \"<p>Описание задачи в HTML формате</p>\",\r\n    \"deadline\": \"2030-01-01\",\r\n    \"priority\": 2,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": false},\r\n        {\"user\": 3, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/create/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Создание второй задачи (для тестирования поиска)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Тестирование ElasticSearch\",\r\n    \"description\": \"<p>Настроить поиск по задачам</p>\",\r\n    \"deadline\": \"2025-12-16T14:30:00\",\r\n    \"priority\": 2,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/create/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Базовый список",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Поиск через Elasticsearch",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/?search=ElasticSearch",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "ElasticSearch"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Фильтрация по дате (весь день)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/?deadline=2025-12-16",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								""
+							],
+							"query": [
+								{
+									"key": "deadline",
+									"value": "2025-12-16"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Фильтрация по дате и времени",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/?deadline=2025-12-16T14:30:00",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								""
+							],
+							"query": [
+								{
+									"key": "deadline",
+									"value": "2025-12-16T14:30:00"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Обновление задачи",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Разработка API для taskmanager (ОБНОВЛЕНО)\",\r\n    \"description\": \"Дедлайн продлен\",\r\n    \"deadline\": \"2025-12-20\",\r\n    \"priority\": 3,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": true},\r\n        {\"user\": 3, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/1/update/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"1",
+								"update",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ОТМЕТКА ВЫПОЛНЕНИЯ (исполнителем - 1)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Разработка API для taskmanager (ОБНОВЛЕНО)\",\r\n    \"description\": \"Дедлайн продлен\",\r\n    \"deadline\": \"2025-12-20\",\r\n    \"priority\": 3,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": true},\r\n        {\"user\": 3, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/1/executors/me/resolve/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"1",
+								"executors",
+								"me",
+								"resolve",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ОТМЕТКА ВЫПОЛНЕНИЯ (исполнителем - 2)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Разработка API для taskmanager (ОБНОВЛЕНО)\",\r\n    \"description\": \"<h1>Создать REST API</h1><p>Добавить все необходимые endpoints. Дедлайн продлен.</p>\",\r\n    \"deadline\": \"2025-12-20\",\r\n    \"priority\": 3,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": true},\r\n        {\"user\": 3, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/1/executors/me/resolve/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"1",
+								"executors",
+								"me",
+								"resolve",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Для проверки ip",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							},
+							{
+								"key": "X-Forwarded-For",
+								"value": "192.168.100.200",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Дайджест",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Token {{}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Срочная задача на завтра\",\r\n    \"description\": \"<p>Нужно сделать завтра</p>\",\r\n    \"deadline\": \"2025-12-13\",\r\n    \"priority\": 1,\r\n    \"executors\": [\r\n        {\"user\": 2, \"resolved\": false}\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/tasks/create/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"tasks",
+								"create",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ПОЛУЧЕНИЕ ТОКЕНА второго исполнителья",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"executor2\",\r\n    \"password\": \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://192.168.1.104:8000/auth/token/",
+							"protocol": "http",
+							"host": [
+								"192",
+								"168",
+								"1",
+								"104"
+							],
+							"port": "8000",
+							"path": [
+								"auth",
+								"token",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
